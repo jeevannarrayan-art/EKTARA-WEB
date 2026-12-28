@@ -36,25 +36,27 @@ export function Header({ onBookConsultation }: HeaderProps) {
       }`}
     >
       <div className="max-w-[1240px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Full uploaded Ektara Art Studios logo */}
+        {/* Zone 1: Ektara Art Studios logo + prominent single-line brand title */}
         <a
           href="#top"
-          aria-label="Ektara Art Studios home"
-          className="flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D62E18] rounded-sm"
+          className="flex items-center gap-3 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D62E18] rounded-sm"
         >
-          <span className="inline-flex items-center bg-white rounded-[3px] px-1.5 py-0.5">
+          <span className="inline-flex items-center bg-white rounded-[3px] px-1.5 py-0.5 shrink-0">
             <img
               src={BRAND_INFO.logoFullWhite}
-              alt="Ektara Art Studios"
-              className="h-11 w-auto object-contain shrink-0"
+              alt="Ektara Art Studios logo"
+              className="h-9 sm:h-10 w-auto object-contain shrink-0"
             />
+          </span>
+          <span className="font-display text-lg sm:text-xl font-semibold tracking-tight whitespace-nowrap shrink-0">
+            {BRAND_INFO.name}
           </span>
         </a>
 
         {/* Zone 2: 5 concise single-line navigation links */}
         <nav
           aria-label="Primary navigation"
-          className={`hidden md:flex items-center gap-7 text-sm font-medium ${
+          className={`hidden md:flex items-center gap-5 lg:gap-7 text-sm font-medium ${
             solidHeader ? 'text-zinc-600' : 'text-zinc-200'
           }`}
         >

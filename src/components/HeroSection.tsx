@@ -53,18 +53,22 @@ export function HeroSection({ onHireLineProducer }: HeroSectionProps) {
         {/* Hero Copy */}
         <div className="relative z-10 max-w-[1240px] w-full mx-auto px-5 sm:px-8 py-20 lg:py-24">
           <div className="max-w-2xl">
-            <p className="text-xs sm:text-sm font-medium tracking-wide text-zinc-300 mb-5 flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            <h1 className="font-display text-[clamp(2.6rem,5.2vw,4.5rem)] font-bold leading-[1.04] tracking-tight text-white text-balance">
+              {BRAND_INFO.name}
+            </h1>
+
+            <p className="mt-3 text-xs sm:text-sm font-medium tracking-wide text-zinc-300 flex flex-wrap items-center gap-x-2.5 gap-y-1">
               <span>{BRAND_INFO.tagline}</span>
               <span aria-hidden="true" className="text-[#F0452C]">·</span>
               <span>Kottayam, Kerala</span>
             </p>
 
-            <h1 className="font-display text-[clamp(2.4rem,4.6vw,4.1rem)] font-semibold leading-[1.08] tracking-tight text-white text-balance">
+            <h2 className="mt-6 font-display text-2xl sm:text-3xl font-medium leading-[1.2] tracking-tight text-zinc-100 text-balance max-w-xl">
               Steady production leadership, from first script to final print.
-            </h1>
+            </h2>
 
-            <p className="mt-6 text-base sm:text-lg leading-relaxed text-zinc-300 max-w-xl">
-              At Ektara Art Studios, we partner with production houses as a dependable line production and post-production coordination team—alongside cinema production, audio, publishing, and hands-on filmmaking workshops.
+            <p className="mt-4 text-base sm:text-lg leading-relaxed text-zinc-300 max-w-xl">
+              We partner with production houses as a dependable line production and post-production coordination team—alongside cinema production, audio, publishing, and hands-on filmmaking workshops.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-4">
