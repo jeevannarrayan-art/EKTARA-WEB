@@ -1,0 +1,108 @@
+import { ArrowRight } from 'lucide-react';
+import { BRAND_INFO, IMAGES } from '../data/studioData';
+import { ResilientImage } from './ResilientImage';
+
+interface HeroSectionProps {
+  onHireLineProducer: () => void;
+}
+
+const STUDIO_HIGHLIGHTS = [
+  {
+    value: 'End-to-End',
+    label: 'Line Production & Post Coordination',
+  },
+  {
+    value: '05',
+    label: 'Cinema, Audio, Print & Visual Divisions',
+  },
+  {
+    value: '09',
+    label: 'Hands-On Media Workshop Disciplines',
+  },
+  {
+    value: 'Kerala',
+    label: 'On-Ground Unit Base in Ettumanoor',
+  },
+];
+
+export function HeroSection({ onHireLineProducer }: HeroSectionProps) {
+  return (
+    <section id="top" className="relative bg-[#0D0D0E] text-white pt-16 overflow-x-clip">
+      {/* Main Hero Canvas */}
+      <div className="relative min-h-[600px] lg:min-h-[680px] flex items-center">
+        {/* Background Kerala Cinema Set Photograph */}
+        <div className="absolute inset-0">
+          <ResilientImage
+            src={IMAGES.heroCinemaSet}
+            alt="Malayalee film crew shooting at dusk in a traditional Kerala nalukettu courtyard"
+            className="w-full h-full object-cover object-center"
+            fallbackTitle={BRAND_INFO.name}
+            loading="eager"
+          />
+          {/* Measured high-contrast scrim */}
+          <div
+            className="absolute inset-0 bg-gradient-to-r from-[#0D0D0E]/94 via-[#0D0D0E]/65 to-[#0D0D0E]/15"
+            aria-hidden="true"
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-t from-[#0D0D0E] via-transparent to-[#0D0D0E]/45"
+            aria-hidden="true"
+          />
+        </div>
+
+        {/* Hero Copy */}
+        <div className="relative z-10 max-w-[1240px] w-full mx-auto px-5 sm:px-8 py-20 lg:py-24">
+          <div className="max-w-2xl">
+            <p className="text-xs sm:text-sm font-medium tracking-wide text-zinc-300 mb-5 flex flex-wrap items-center gap-x-2.5 gap-y-1">
+              <span>{BRAND_INFO.tagline}</span>
+              <span aria-hidden="true" className="text-[#F0452C]">·</span>
+              <span>Kottayam, Kerala</span>
+            </p>
+
+            <h1 className="font-display text-[clamp(2.4rem,4.6vw,4.1rem)] font-semibold leading-[1.08] tracking-tight text-white text-balance">
+              Steady production leadership, from first script to final print.
+            </h1>
+
+            <p className="mt-6 text-base sm:text-lg leading-relaxed text-zinc-300 max-w-xl">
+              At Ektara Art Studios, we partner with production houses as a dependable line production and post-production coordination team—alongside cinema production, audio, publishing, and hands-on filmmaking workshops.
+            </p>
+
+            <div className="mt-9 flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                onClick={onHireLineProducer}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-[#D62E18] hover:bg-[#B32310] transition-colors duration-150 rounded-sm whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D0D0E] focus-visible:ring-[#F0452C]"
+              >
+                Hire Our Production Team
+                <ArrowRight className="w-4 h-4" />
+              </button>
+
+              <a
+                href="#academy"
+                className="inline-flex items-center justify-center px-6 py-3.5 text-sm font-medium text-white border border-white/25 hover:border-white/60 hover:bg-white/5 transition-colors duration-150 rounded-sm whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                Explore Media Workshops
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Full-width hairline-separated studio summary strip */}
+      <div className="relative z-10 border-t border-white/12 bg-[#0D0D0E]">
+        <div className="max-w-[1240px] mx-auto px-5 sm:px-8 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/10">
+          {STUDIO_HIGHLIGHTS.map((item) => (
+            <div key={item.label} className="py-6 lg:py-7 lg:px-6 first:lg:pl-0 last:lg:pr-0">
+              <div className="font-mono tabular-nums text-xl sm:text-2xl font-medium text-white tracking-tight">
+                {item.value}
+              </div>
+              <div className="mt-1 text-xs sm:text-sm text-zinc-400 leading-snug">
+                {item.label}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
