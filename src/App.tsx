@@ -22,7 +22,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#111113] flex flex-col">
+    <div className="min-h-screen w-full overflow-x-clip bg-[#FAFAFA] text-[#111113] flex flex-col">
       <Header onBookConsultation={() => navigateToInquiry('production', 'Line Production')} />
 
       <main className="flex-1">

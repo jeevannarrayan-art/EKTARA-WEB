@@ -107,15 +107,15 @@ export function ContactSection({
   };
 
   return (
-    <section id="contact" className="bg-[#FAFAFA] py-20 lg:py-28">
-      <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+    <section id="contact" className="bg-[#FAFAFA] py-14 sm:py-20 lg:py-28">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
           {/* Left Copy & Direct Contact */}
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 min-w-0">
             <p className="text-xs font-medium tracking-wide text-[#D62E18] mb-3">
               Start a Conversation
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#111113] text-balance">
+            <h2 className="font-display text-2xl sm:text-4xl font-semibold tracking-tight text-[#111113] text-balance">
               Let&apos;s plan your next shoot, finishing schedule, or workshop seat.
             </h2>
             <p className="mt-4 text-sm sm:text-base text-zinc-600 leading-relaxed">
@@ -132,7 +132,7 @@ export function ContactSection({
               </a>
               <a
                 href={BRAND_INFO.emailHref}
-                className="flex items-center gap-3 text-[#111113] hover:text-[#D62E18] transition-colors font-medium"
+                className="flex items-center gap-3 text-[#111113] hover:text-[#D62E18] transition-colors font-medium break-all"
               >
                 <Mail className="w-4 h-4 text-[#D62E18] shrink-0" />
                 <span>{BRAND_INFO.email}</span>
@@ -141,12 +141,12 @@ export function ContactSection({
           </div>
 
           {/* Right Form Container */}
-          <div className="lg:col-span-7 bg-white border border-zinc-200 rounded-sm p-6 sm:p-9">
-            {/* Segmented Mode Tabs */}
+          <div className="lg:col-span-7 bg-white border border-zinc-200 rounded-sm p-5 sm:p-9 min-w-0">
+            {/* Segmented Mode Tabs: stacked cleanly on narrow phones */}
             <div
               role="tablist"
               aria-label="Inquiry category"
-              className="flex flex-wrap items-center gap-1 p-1 bg-zinc-100 rounded-sm mb-7"
+              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-1 p-1 bg-zinc-100 rounded-sm mb-6 sm:mb-7"
             >
               {MODE_LABELS.map((item) => {
                 const isActive = item.id === selectedMode;
@@ -157,7 +157,7 @@ export function ContactSection({
                     type="button"
                     aria-selected={isActive}
                     onClick={() => onModeChange(item.id)}
-                    className={`flex-1 min-w-[130px] px-3 py-2 text-xs font-semibold rounded-sm transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D62E18] ${
+                    className={`flex-1 min-h-[42px] sm:min-h-0 px-3 py-2 text-xs font-semibold rounded-sm transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D62E18] ${
                       isActive
                         ? 'bg-[#111113] text-white'
                         : 'text-zinc-600 hover:text-[#111113]'
@@ -191,10 +191,10 @@ export function ContactSection({
                   </div>
                 </div>
 
-                <div className="mt-7 pt-6 border-t border-zinc-200 flex flex-wrap items-center gap-3">
+                <div className="mt-7 pt-6 border-t border-zinc-200 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                   <a
                     href={buildMailtoHref()}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#D62E18] hover:bg-[#B32310] transition-colors rounded-sm whitespace-nowrap shrink-0"
+                    className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-3 text-sm font-semibold text-white bg-[#D62E18] hover:bg-[#B32310] transition-colors rounded-sm whitespace-nowrap shrink-0"
                   >
                     <Send className="w-4 h-4" />
                     Send Brief via Email
@@ -205,7 +205,7 @@ export function ContactSection({
                       setSubmitted(false);
                       setMessage('');
                     }}
-                    className="px-5 py-3 text-sm font-medium text-zinc-700 border border-zinc-200 hover:border-zinc-400 rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="min-h-[46px] px-5 py-3 text-sm font-medium text-zinc-700 border border-zinc-200 hover:border-zinc-400 rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     Edit Inquiry
                   </button>
@@ -347,12 +347,12 @@ export function ContactSection({
                 )}
 
                 <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <p className="text-xs text-zinc-500">
+                  <p className="text-xs text-zinc-500 break-all">
                     Responds to {BRAND_INFO.email}
                   </p>
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#D62E18] hover:bg-[#B32310] transition-colors rounded-sm whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#D62E18]"
+                    className="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[46px] px-6 py-3 text-sm font-semibold text-white bg-[#D62E18] hover:bg-[#B32310] transition-colors rounded-sm whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#D62E18]"
                   >
                     Prepare Inquiry Brief
                     <Send className="w-4 h-4" />

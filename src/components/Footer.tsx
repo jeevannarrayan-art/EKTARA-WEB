@@ -3,18 +3,18 @@ import { BRAND_INFO } from '../data/studioData';
 export function Footer() {
   return (
     <footer className="bg-[#0D0D0E] text-zinc-300 border-t border-white/10">
-      <div className="max-w-[1240px] mx-auto px-5 sm:px-8 py-14">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-8 py-12 sm:py-14">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-9 sm:gap-10 pb-10 sm:pb-12 border-b border-white/10">
           {/* Brand Column with full uploaded logo */}
-          <div className="md:col-span-5">
+          <div className="md:col-span-5 min-w-0">
             <a
               href="#top"
-              className="inline-flex items-center bg-white px-3.5 py-2.5 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0452C]"
+              className="inline-flex items-center bg-white px-3.5 py-2.5 rounded-sm max-w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0452C]"
             >
               <img
                 src={BRAND_INFO.logoFullWhite}
                 alt="Ektara Art Studios"
-                className="h-14 w-auto object-contain"
+                className="h-12 sm:h-14 w-auto max-w-full object-contain"
               />
             </a>
 
@@ -58,7 +58,7 @@ export function Footer() {
           </div>
 
           {/* Address Column */}
-          <div className="md:col-span-4">
+          <div className="md:col-span-4 min-w-0">
             <h3 className="text-xs font-semibold tracking-wide text-white mb-4">
               Studio Address
             </h3>
@@ -78,7 +78,7 @@ export function Footer() {
               </a>
               <a
                 href={BRAND_INFO.emailHref}
-                className="block text-zinc-200 hover:text-[#F0452C] transition-colors"
+                className="block text-zinc-200 hover:text-[#F0452C] transition-colors break-all"
               >
                 {BRAND_INFO.email}
               </a>
@@ -86,7 +86,7 @@ export function Footer() {
                 href={BRAND_INFO.websiteHref}
                 target="_blank"
                 rel="noreferrer"
-                className="block text-zinc-400 hover:text-white transition-colors"
+                className="block text-zinc-400 hover:text-white transition-colors break-all"
               >
                 {BRAND_INFO.website}
               </a>

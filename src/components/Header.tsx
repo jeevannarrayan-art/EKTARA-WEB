@@ -35,20 +35,20 @@ export function Header({ onBookConsultation }: HeaderProps) {
           : 'bg-[#0D0D0E]/75 backdrop-blur-sm border-b border-white/10 text-white'
       }`}
     >
-      <div className="max-w-[1240px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3 sm:gap-8">
         {/* Zone 1: Ektara Art Studios logo + prominent single-line brand title */}
         <a
           href="#top"
-          className="flex items-center gap-3 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D62E18] rounded-sm"
+          className="flex items-center gap-2 sm:gap-3 min-w-0 shrink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D62E18] rounded-sm"
         >
-          <span className="inline-flex items-center bg-white rounded-[3px] px-1.5 py-0.5 shrink-0">
+          <span className="inline-flex items-center bg-white rounded-[3px] px-1 py-0.5 sm:px-1.5 shrink-0">
             <img
               src={BRAND_INFO.logoFullWhite}
               alt="Ektara Art Studios logo"
-              className="h-9 sm:h-10 w-auto object-contain shrink-0"
+              className="h-8 sm:h-10 w-auto object-contain shrink-0"
             />
           </span>
-          <span className="font-display text-lg sm:text-xl font-semibold tracking-tight whitespace-nowrap shrink-0">
+          <span className="font-display text-base sm:text-xl font-semibold tracking-tight whitespace-nowrap truncate">
             {BRAND_INFO.name}
           </span>
         </a>
@@ -76,7 +76,7 @@ export function Header({ onBookConsultation }: HeaderProps) {
         </nav>
 
         {/* Zone 3: 1 primary action */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <button
             type="button"
             onClick={() => {
@@ -93,7 +93,7 @@ export function Header({ onBookConsultation }: HeaderProps) {
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className={`md:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm cursor-pointer transition-colors ${
+            className={`md:hidden inline-flex items-center justify-center w-11 h-11 rounded-sm cursor-pointer transition-colors ${
               solidHeader
                 ? 'text-[#111113] hover:bg-zinc-100'
                 : 'text-white hover:bg-white/10'
